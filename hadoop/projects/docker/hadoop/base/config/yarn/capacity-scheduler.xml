@@ -1,0 +1,28 @@
+<configuration>
+    <property><name>yarn.scheduler.capacity.maximum-applications</name><value>10000</value></property>
+    <property><name>yarn.scheduler.capacity.maximum-am-resource-percent</name><value>0.5</value></property>
+    <property><name>yarn.scheduler.capacity.resource-calculator</name><value>org.apache.hadoop.yarn.util.resource.DefaultResourceCalculator</value></property>
+    <property><name>yarn.scheduler.capacity.node-locality-delay</name><value>40</value></property>
+    <property><name>yarn.scheduler.capacity.root.queues</name><value>mrapp,sparkapp,default</value></property>
+    <property><name>yarn.scheduler.capacity.root.mrapp.capacity</name><value>60</value></property>
+    <property><name>yarn.scheduler.capacity.root.mrapp.maximum-capacity</name><value>100</value></property>
+    <property><name>yarn.scheduler.capacity.root.mrapp.queues</name><value>dev,prod</value></property>
+    <property><name>yarn.scheduler.capacity.root.mrapp.dev.capacity</name><value>80</value></property>
+    <property><name>yarn.scheduler.capacity.root.mrapp.dev.maximum-capacity</name><value>100</value></property>
+    <property><name>yarn.scheduler.capacity.root.mrapp.prod.capacity</name><value>20</value></property>
+    <property><name>yarn.scheduler.capacity.root.mrapp.prod.maximum-capacity</name><value>100</value></property>
+    <property><name>yarn.scheduler.capacity.root.mrapp.maximum-allocation-mb</name><value>1024</value></property>
+    <property><name>yarn.scheduler.capacity.root.mrapp.maximum-applications</name><value>2</value></property>
+    <property><name>yarn.scheduler.capacity.root.default.capacity</name><value>10</value></property>
+    <property><name>yarn.scheduler.capacity.root.default.maximum-capacity</name><value>50</value></property>
+    <property><name>yarn.scheduler.capacity.root.default.state</name><value>RUNNING</value></property>
+    <property><name>yarn.scheduler.capacity.root.minimum-user-limit-percent</name><value>20</value></property>
+    <property><name>yarn.scheduler.queue-placement-rules</name><value>app-name,user-group</value></property>
+    <property><name>yarn.scheduler.queue-placement-rules.app-name</name><value>wordCountMRApp:prod</value></property>
+    <property><name>yarn.scheduler.capacity.queue-mappings</name><value>u:bigdata:dev</value></property>
+    <property><name>yarn.scheduler.capacity.queue-mappings-override.enable</name><value>false</value></property>
+    <property><name>yarn.resourcemanager.monitor.capacity.preemption.max_wait_before_kill</name><value>15000</value></property>
+    <property><name>yarn.scheduler.capacity.root.sparkapp.capacity</name><value>30</value></property>
+    <property><name>yarn.scheduler.capacity.root.sparkapp.maximum-capacity</name><value>100</value></property>
+    <property><name>yarn.scheduler.capacity.root.sparkapp.state</name><value>RUNNING</value></property>
+</configuration>

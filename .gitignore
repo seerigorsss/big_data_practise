@@ -25,3 +25,5 @@ spark/projects/**/models/
 spark/projects/**/data/
 spark/projects/docker/spark/app/
 spark/projects/docker/spark/data/
+spark/projects/docker/spark/base/keys/id_rsa*
+**/.env

@@ -1,0 +1,13 @@
+[Unit]
+Description=Word Count Web Service
+After=syslog.target
+
+[Service]
+Type=simple
+User=bigdata
+ExecStart=/root/BigData/jdk11/bin/java -jar /home/claude/big_data_practise/spark/projects/webservice/service/WordCountService/target/wordcount-service-1.0.jar
+Restart=always
+RestartSec=4
+
+[Install]
+WantedBy=multi-user.target

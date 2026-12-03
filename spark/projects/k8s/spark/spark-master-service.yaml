@@ -1,0 +1,37 @@
+# headless service: DNS records for master pods (spark-master.spark-master-service.spark.svc.cluster.local)
+apiVersion: v1
+kind: Service
+metadata:
+  name: spark-master-service
+  namespace: spark
+  labels:
+    environment: dev
+    app: spark
+    role: master
+    version: 3.5.10
+spec:
+  clusterIP: None
+  selector:
+    app: spark
+    role: master
+  ports:
+    - name: spark
+      protocol: TCP
+      port: 7077
+      targetPort: 7077
+---
+# web UI of the master
+apiVersion: v1
+kind: Service
+metadata:
+  name: spark-master-ui-service
+  namespace: spark
+spec:
+  selector:
+    app: spark
+    role: master
+  ports:
+    - name: webui
+      protocol: TCP
+      port: 9999
+      targetPort: 8080
