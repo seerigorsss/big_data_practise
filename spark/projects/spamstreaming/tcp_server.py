@@ -22,7 +22,7 @@ def get_file_line(file_path):
 @click.option("-h", "--host", default=SERVER_HOST, help="Server host.")
 @click.option("-p", "--port", default=SERVER_PORT, help="Server port.")
 @click.option("-f", "--file", help="File to send.")
-@click.option("-d", "--delay", default=MESSAGE_DELAY, help="Delay between messages.")
+@click.option("-d", "--delay", default=MESSAGE_DELAY, type=float, help="Delay between messages (seconds, may be fractional).")
 def main(host, port, file, delay):
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server_socket:
         server_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)

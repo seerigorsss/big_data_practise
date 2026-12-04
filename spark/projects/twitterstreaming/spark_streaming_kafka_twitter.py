@@ -37,7 +37,9 @@ def create_stream(spark):
             .load()
             .select(F.from_json(F.col("value").cast("string"), TWEET_SCHEMA).alias("tweet"))
             .select("tweet.*")
-            .withColumn("event_time", F.to_timestamp("created_at", "EEE MMM dd HH:mm:ss Z yyyy")))
+            # Twitter's created_at: "Thu Dec 03 19:30:57 +0000 2026". The Spark 3 datetime parser does not accept
+            # day-of-week letters (EEE) when parsing, so the weekday prefix is dropped before to_timestamp
+            .withColumn("event_time", F.to_timestamp(F.expr("substring(created_at, 5)"), "MMM dd HH:mm:ss Z yyyy")))
 
 
 def start_console_query(df, name, mode, rows=10):

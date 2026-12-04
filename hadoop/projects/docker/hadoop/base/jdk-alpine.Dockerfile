@@ -29,6 +29,10 @@ RUN mkdir hadoop && \
     tar -xf sources/hadoop-$HADOOP_VERSION.tar.gz --directory hadoop --strip-components 1 && \
     rm -rf sources hadoop/share/doc
 
+# Native Hadoop libraries are built against glibc and crash the DataNode JVM (SIGSEGV) on musl-based Alpine,
+# so they are removed: Hadoop falls back to its builtin Java implementations
+RUN rm -rf hadoop/lib/native
+
 # Copy hadoop configuration files
 COPY ["config/hdfs", "config/yarn", "config/mapreduce", "$HADOOP_HOME_ARG/etc/hadoop/"]
 
