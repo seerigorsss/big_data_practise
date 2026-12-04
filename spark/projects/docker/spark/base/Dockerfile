@@ -65,10 +65,11 @@ COPY --chown=bigdata:bigdata "etc/requirements.txt" "$BASE_USER_DIR/requirements
 ARG PIP_OPTS=""
 RUN python3 -m pip install --no-cache-dir $PIP_OPTS -r $BASE_USER_DIR/requirements.txt \
     && echo "bigdata ALL=NOPASSWD:/usr/sbin/service ssh start" >> /etc/sudoers \
-    && usermod --password "$(openssl passwd -1 12345)" bigdata \
-    && echo "export JAVA_HOME=$JAVA_HOME" >> $HADOOP_CONF_DIR/hadoop-env.sh
+    && usermod --password "$(openssl passwd -1 12345)" bigdata
 
 COPY --chown=bigdata:bigdata ["config/hdfs", "config/yarn", "config/mapreduce", "$HADOOP_CONF_DIR/"]
+# hadoop-env.sh from the course points to Java 8: switch it to the installed JDK 11
+RUN sed -i "s|^export JAVA_HOME=.*|export JAVA_HOME=$JAVA_HOME|" $HADOOP_CONF_DIR/hadoop-env.sh
 COPY --chown=bigdata:bigdata ["config/spark", "$SPARK_CONF_DIR/"]
 COPY --chown=bigdata:bigdata scripts/entrypoint.sh /usr/local/bin/
 RUN chmod 555 /usr/local/bin/entrypoint.sh

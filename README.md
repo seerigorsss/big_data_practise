@@ -27,10 +27,10 @@ spark/projects/         приложения Spark (Java, Python), Structured St
 | Java | OpenJDK 11 | в курсе — Java 8; Hadoop 3.3 и Spark 3.5 работают на 11 |
 | Hadoop | 3.3.6 | HDFS + YARN (Capacity Scheduler, очереди `mrapp.dev/prod`, `sparkapp`, `default`) + JobHistory |
 | Spark | 3.5.10 (Scala 2.12) | на YARN (очередь `sparkapp`), `spark.yarn.archive` и журнал событий в HDFS, History Server |
-| Python | 3.11 (venv) | numpy, pandas, scikit-learn, pyarrow, matplotlib, redis, sparkmagic |
+| Python | 3.11 (venv) | numpy, pandas, scikit-learn, pyarrow, matplotlib, kafka-python, redis, sparkmagic |
 | Kafka | 3.9.2 (Scala 2.12) | режим ZooKeeper, как в методичке |
 | Livy | 0.9.0-incubating | сборка для Spark 3 / Scala 2.12, Sparkmagic 0.23 |
-| Maven / sbt | 3.9 / 1.x | сборка Java- и Scala-приложений |
+| Maven / sbt | 3.9 / 1.10 | сборка Java- и Scala-приложений |
 | Docker / Compose | 29 / v5 | Swarm, локальный registry |
 | GraphFrames | 0.8.4-spark3.5-s_2.12 | |
 | SynapseML | 1.1.3 | вместо MMLSpark 0.18 |
